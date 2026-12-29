@@ -2,7 +2,7 @@
 
 **DSH Remember Sidebar Pins** · [English](https://github.com/Scienmicroit/dsh-remember-sidebar-pins/blob/main/README.en.md) · [交互演示](https://scienmicroit.github.io/dsh-remember-sidebar-pins/) · [npm](https://www.npmjs.com/package/dsh-remember-sidebar-pins) · [发布记录](https://github.com/Scienmicroit/dsh-remember-sidebar-pins/releases)
 
-让 DeepSeek Harness 记住你把哪些功能留在左侧栏，哪些收进了「更多」。例如，你只想固定「自动化任务」，把另外六项收进「更多」。下次打开 DSH，插件加载后，左侧栏仍然只显示这一项和常驻入口。
+让 DeepSeek Harness 记住你把哪些功能留在左侧栏，哪些收进了「更多」。在交互演示中，试着只固定「插件3」，把其余六项收进「更多」。模拟重启后，侧栏里仍然只有「插件3」和常驻入口。
 
 ## 安装
 

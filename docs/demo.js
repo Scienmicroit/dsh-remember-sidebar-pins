@@ -32,15 +32,6 @@ for (const button of document.querySelectorAll(".copy")) {
   })
 }
 
-const items = [
-  ["market", "插件市场", "Marketplace"],
-  ["bot", "QQ 机器人", "QQ Bot"],
-  ["clock", "自动化任务", "Scheduled Tasks"],
-  ["daily", "考研每日一题", "Daily Question"],
-  ["context", "上下文洞察", "Context Insights"],
-  ["code", "代码评审", "Code Review"],
-  ["memory", "记忆系统", "Memory"]
-]
 const tools = byId("tools")
 const more = byId("overflow")
 const menu = byId("menu")
@@ -56,14 +47,14 @@ function expand(show) {
 function render(restored = false) {
   tools.replaceChildren()
   menu.replaceChildren()
-  for (const [id, zh, en] of items) {
-    const name = t(zh, en)
+  for (let id = 1; id <= 7; id++) {
+    const name = t(`插件${id}`, `Plugin ${id}`)
     const hidden = unpinned.has(id)
     const button = document.createElement("button")
     button.className = "row"
     button.title = hidden ? t("固定", "Pin") : t("取消固定", "Unpin")
     button.setAttribute("aria-label", button.title + " " + name)
-    button.innerHTML = `<svg aria-hidden="true"><use href="#${id}"/></svg>${name}<svg class="tilt" aria-hidden="true"><use href="#pin"/></svg>`
+    button.innerHTML = `<svg aria-hidden="true"><use href="#addon"/></svg>${name}<svg class="tilt" aria-hidden="true"><use href="#pin"/></svg>`
     button.onclick = event => {
       const index = [...button.parentNode.children].indexOf(button)
       if (hidden) unpinned.delete(id)

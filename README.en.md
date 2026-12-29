@@ -2,7 +2,7 @@
 
 [简体中文](https://github.com/Scienmicroit/dsh-remember-sidebar-pins#readme) · [Interactive demo](https://scienmicroit.github.io/dsh-remember-sidebar-pins/?lang=en) · [npm](https://www.npmjs.com/package/dsh-remember-sidebar-pins) · [Releases](https://github.com/Scienmicroit/dsh-remember-sidebar-pins/releases)
 
-Keep the same tools in the left sidebar of DeepSeek Harness across restarts. If you leave only Scheduled Tasks pinned and move six other tools to More, the plugin restores that layout the next time it loads.
+Keep the same tools in the left sidebar of DeepSeek Harness across restarts. In the interactive demo, leave only Plugin 3 pinned and move the other six tools to More. Simulate a restart to see Plugin 3 stay in the sidebar.
 
 ## Install
 
