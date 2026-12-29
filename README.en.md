@@ -26,9 +26,37 @@ There is no extra settings panel. The plugin leaves pinned chats, workspaces and
 
 The plugin saves only unpinned panel IDs in the app's `localStorage`, under `dsh-sidebar-pins.unpinned.v1`. Sessions and workspaces that use the same local storage share this preference. The plugin has no runtime dependencies, reads no chat content and sends no data to external services.
 
-**Disabling or uninstalling v0.1.0 leaves the saved preference in local storage.** Restarting with the plugin disabled restores the default DSH layout. Re-enabling the plugin restores your choices. To reset the preference, pin every tool in More while the plugin is enabled.
+**Disabling or uninstalling v0.1.0 leaves the saved preference in local storage.** Restarting with the plugin disabled restores the default DSH layout. Enabling the plugin again restores your choices, even after a reinstall.
 
 If you used the earlier local package `dsh-sidebar-pins`, disable it before enabling this package. They share the same storage key.
+
+### Clear the list of unpinned IDs
+
+**Option 1 — Pin the tools again (recommended)**
+
+1. Leave this plugin enabled and open **More** in the left sidebar.
+2. Click each available pin to move the tools back to the sidebar.
+3. Quit DSH completely and reopen it. Check that the tools are still in the sidebar.
+
+If every saved ID still has a corresponding tool, pinning the last one saves `[]`. If you uninstalled a plugin and its tool no longer appears in **More**, use option 2 to clear any remaining IDs.
+
+**Option 2 — Reset the preference in Developer Tools**
+
+Disable this plugin and any earlier copy so the current layout cannot be saved again. Focus the **main DSH desktop window** and press `F12` to open Developer Tools. On macOS you can also use the application menu. Select **Console** and run just one of the two commands below.
+
+**Empty the ID list and keep the storage key**
+
+```js
+localStorage.setItem('dsh-sidebar-pins.unpinned.v1', '[]')
+```
+
+**Remove the storage key and its value**
+
+```js
+localStorage.removeItem('dsh-sidebar-pins.unpinned.v1')
+```
+
+Quit DSH completely and reopen it before enabling the plugin again. Both commands affect only this key. **Avoid `localStorage.clear()` and deleting the LevelDB directory.** Doing either can erase settings for DSH and other plugins.
 
 ## Compatibility
 
