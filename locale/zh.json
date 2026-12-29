@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "DSH 保存左侧栏固定项",
-    "description": "记住哪些功能留在左侧栏，哪些收进「更多」。重启 DeepSeek Harness 后自动恢复。",
+    "description": "在设置里单独或批量管理左侧栏固定项。重启 DeepSeek Harness 后自动恢复。",
     "detail": "README.md"
   }
 }

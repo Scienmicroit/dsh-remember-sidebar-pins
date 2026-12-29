@@ -6,6 +6,8 @@ Keep the same tools in the left sidebar of DeepSeek Harness across restarts. In 
 
 ## Install
 
+Upgrading from `0.1.0` preserves your preferences. If you installed the earlier `dsh-sidebar-pins` package, disable it first so only one plugin writes to the shared storage key.
+
 In DeepSeek Harness Desktop, open **Plugins → Add plugin**, paste the package name below, then install and enable **DSH Remember Sidebar Pins**.
 
 ```text
@@ -20,19 +22,40 @@ You can also download the `.tgz` package from [GitHub Releases](https://github.c
 2. To bring a tool back, click the pin next to it in More. Opening a tool leaves its pin state unchanged.
 3. Quit the desktop app completely and reopen it. The plugin restores your choices when it loads. DSH controls the order and keeps the Plugins entry visible.
 
-There is no extra settings panel. The plugin leaves pinned chats, workspaces and the right sidebar alone.
+The plugin leaves pinned chats, workspaces and the right sidebar alone.
+
+### Manage pins in Settings
+
+In `0.2.0`, enable the plugin and open **Plugins → My plugins → DSH Remember Sidebar Pins → Settings**. The top count shows how many tools are pinned. The bottom count shows how many you selected.
+
+- Use a tool’s **switch** to change just that tool. The sidebar and the settings page stay in sync.
+- Check the boxes next to the tools you want to change, then click **Pin** or **Unpin**. All other tools keep their current state.
+- **Select all** and **Deselect all** only change the selection. To move all tools into More, choose **Select all** and then **Unpin**.
+- To remove all saved preferences for sidebar pins, see [Clear the list of unpinned IDs](#clear-the-list-of-unpinned-ids).
 
 ## Storage and reset
 
-The plugin saves only unpinned panel IDs in the app's `localStorage`, under `dsh-sidebar-pins.unpinned.v1`. Sessions and workspaces that use the same local storage share this preference. The plugin has no runtime dependencies, reads no chat content and sends no data to external services.
+The plugin saves only unpinned panel IDs in the app's `localStorage`, under `dsh-sidebar-pins.unpinned.v1`. Sessions and workspaces that use the same local storage share this preference. The plugin uses built-in DSH components, reads no chat content and sends no data to external services.
 
-**Disabling or uninstalling v0.1.0 leaves the saved preference in local storage.** Restarting with the plugin disabled restores the default DSH layout. Enabling the plugin again restores your choices, even after a reinstall.
+**Disabling or uninstalling the plugin leaves the saved preference in local storage.** Restarting with the plugin disabled restores the default DSH layout. Enabling the plugin again restores your choices, even after a reinstall.
 
-If you used the earlier local package `dsh-sidebar-pins`, disable it before enabling this package. They share the same storage key.
+Settings lists only available tools. When you uninstall a plugin, its tool disappears from the list. If it was unpinned, that preference will apply again after a reinstall unless you restore defaults.
 
 ### Clear the list of unpinned IDs
 
-**Option 1 — Pin the tools again (recommended)**
+#### Version 0.2.0 and later — Restore defaults in Settings (recommended)
+
+1. Enable the plugin and open **Plugins → My plugins → DSH Remember Sidebar Pins → Settings**.
+2. Click **Restore defaults** in the upper right. You can leave all boxes unchecked.
+3. Click **Restore defaults** again in the dialog to confirm. To keep your current settings, click **Cancel**, press `Esc`, or close the dialog.
+
+All available tools return to the sidebar immediately and all checkboxes are cleared. No restart is needed. The plugin sets `dsh-sidebar-pins.unpinned.v1` to `[]`, keeping the key and removing every saved ID, including IDs of uninstalled plugins. Other settings stay intact.
+
+**Deselect all** only clears the checkboxes. **Select all → Pin** affects only the tools currently listed and leaves IDs of uninstalled plugins in storage.
+
+#### Version 0.1.0 — Manual reset
+
+**Option 1 — Pin available tools again**
 
 1. Leave this plugin enabled and open **More** in the left sidebar.
 2. Click each available pin to move the tools back to the sidebar.
