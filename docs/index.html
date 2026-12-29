@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faff">
+  <title>DSH 保存左侧栏固定项 · DSH Remember Sidebar Pins</title>
+  <meta name="description" content="让 DeepSeek Harness 记住哪些功能留在左侧栏，哪些收进「更多」。亲手试试取消固定、模拟重启，再安装 DSH Remember Sidebar Pins。">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M6 3h12l-2 3v6l3 3v1H5v-1l3-3V6zM12 16v6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="plugins" viewBox="0 0 24 24"><path d="M3 10V5a2 2 0 0 1 2-2h5a3 3 0 1 0 6 0h3a2 2 0 0 1 2 2v5a3 3 0 1 0 0 6v3a2 2 0 0 1-2 2h-5a3 3 0 1 0-6 0H5a2 2 0 0 1-2-2v-3a3 3 0 1 0 0-6Z"/></symbol>
+    <symbol id="market" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM15 3l6 1-1 6-6-1z"/></symbol>
+    <symbol id="bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 7V3h-2M9 12v3m6-3v3M2 13v2m20-2v2"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="daily" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 10h16m-10 5 2-2v5"/></symbol>
+    <symbol id="context" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h1m4 0h3m-8 4h8m-8 4h4"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M6 8v8m12 0V9a4 4 0 0 0-4-4h-2m3-3-3 3 3 3"/></symbol>
+    <symbol id="memory" viewBox="0 0 24 24"><path d="M12 6a4 4 0 0 0-8 1 4 4 0 0 0-1 7 4 4 0 0 0 3 5 3 3 0 0 0 6-1V6a4 4 0 0 1 8 1 4 4 0 0 1 1 7 4 4 0 0 1-3 5 3 3 0 0 1-6-1M4 7l2 2m14-2-2 2M6 19l1-3m11 3-1-3"/></symbol>
+    <symbol id="more" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M14 6.5h7M17.5 3v7"/></symbol>
+  </svg>
+
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="icon.svg" alt="" width="36" height="36"><span data-en="DSH Remember Sidebar Pins">DSH 保存左侧栏固定项</span></a>
+    <nav>
+      <a href="#install" data-en="Installation">安装指南</a>
+      <a href="#faq" data-en="FAQ">常见问题</a>
+      <a id="language" href="?lang=en" hreflang="en" lang="en">EN</a>
+      <a class="github" href="https://github.com/Scienmicroit/dsh-remember-sidebar-pins">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="intro">
+        <div class="eyebrow"><a href="https://github.com/Scienmicroit/dsh-remember-sidebar-pins/releases/tag/v0.1.0">v0.1.0</a><span data-en="DeepSeek Harness desktop plugin">DeepSeek Harness 桌面插件</span></div>
+        <h1><span data-en="Your sidebar,">你的侧栏，</span><br><span data-en="as you left it.">重启后照旧。</span></h1>
+        <p data-en="Move less-used tools into More. The next time you open DeepSeek Harness, your favorite tools are right where you left them.">把不常用的功能收进「更多」。下次打开 DSH，左侧栏依然只留你常用的入口。</p>
+        <div class="actions">
+          <button class="primary copy" aria-live="polite"><svg aria-hidden="true"><use href="#copy"/></svg><span data-en="Copy package name">复制包名</span></button>
+          <a class="guide" href="#install"><span data-en="How to install">如何安装</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="window">
+        <div class="bar">
+          <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span data-en="Interactive demo">交互演示</span>
+          <button id="reset" data-en="Reset">重置</button>
+        </div>
+        <div class="demo">
+          <div class="sidebar">
+            <div class="row"><svg aria-hidden="true"><use href="#plugins"/></svg><span data-en="Plugins">插件</span></div>
+            <div id="tools"></div>
+            <button id="overflow" class="row" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#more"/></svg><span data-en="More">更多</span><span id="count"></span></button>
+            <div id="menu" hidden></div>
+          </div>
+          <div class="stage">
+            <div class="art"><img src="pin.svg" alt="" width="234" height="234"></div>
+            <p role="status" id="status"></p>
+            <button id="reboot"><svg aria-hidden="true"><use href="#restart"/></svg><span data-en="Simulate restart">模拟重启</span></button>
+          </div>
+        </div>
+        <div class="hint">
+          <svg class="tilt" aria-hidden="true"><use href="#pin"/></svg>
+          <span data-en="Unpin a tool, then restart the demo. Your app stays untouched.">点击图钉，再模拟重启。仅影响本页演示。</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="info wrap" id="install">
+      <div>
+        <h2 data-en="Installation">安装指南</h2>
+        <p><a href="https://www.npmjs.com/package/dsh-remember-sidebar-pins">npm <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://github.com/Scienmicroit/dsh-remember-sidebar-pins/releases/tag/v0.1.0"><span data-en="Download .tgz">下载 .tgz</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
+      </div>
+      <div>
+        <div class="package"><code id="package">dsh-remember-sidebar-pins</code><button class="copy" aria-live="polite"><svg aria-hidden="true"><use href="#copy"/></svg><span data-en="Copy">复制</span></button></div>
+        <ol>
+          <li data-en="Open DeepSeek Harness Desktop and go to Plugins → Add plugin.">打开 DeepSeek Harness 桌面版，进入「插件 → 添加插件」。</li>
+          <li data-en="Paste the package name above. Install and enable DSH Remember Sidebar Pins.">粘贴上面的包名，安装并启用「DSH 保存左侧栏固定项」。</li>
+          <li data-en="Hover over a sidebar tool and click its pin to move it to More. Pin it again from More whenever you like.">将鼠标移到侧栏功能上，点击图钉收进「更多」。想移回时，在「更多」里重新固定即可。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="info wrap" id="faq">
+      <h2 data-en="FAQ">常见问题</h2>
+      <div>
+        <details>
+          <summary data-en="Which items does it remember?">哪些固定项可以保存？</summary>
+          <p data-en="It remembers which tools you move to More. DeepSeek Harness controls their order and keeps Plugins visible. Pinned chats, workspaces and the right sidebar stay unchanged.">插件记住你移到「更多」的功能。顺序和常驻的「插件」入口由 DSH 管理。会话置顶、工作区和右侧栏保持不变。</p>
+        </details>
+        <details>
+          <summary data-en="Where are my preferences saved?">记录保存在什么地方？</summary>
+          <p data-en="Only unpinned panel IDs are stored in the app’s localStorage. Workspaces sharing that storage use the same preferences. The plugin never reads your chats or sends data over the network.">插件只把取消固定的面板 ID 写入应用的 localStorage。使用同一份本地存储的工作区共用设置。插件不读取聊天记录，也不发送网络请求。</p>
+        </details>
+        <details>
+          <summary data-en="What happens if I disable or uninstall the plugin?">禁用或卸载后会怎样？</summary>
+          <p data-en="After disabling or uninstalling, quit the app completely and reopen it to return to the default layout. Version 0.1.0 keeps your local preference for next time. To reset it, pin all tools in More while the plugin is enabled.">禁用或卸载后，完全退出再打开 DSH，侧栏会使用默认布局。0.1.0 会保留本地记录，再次启用时可以恢复。要重置选择，请在插件启用时将「更多」里的功能全部重新固定。</p>
+        </details>
+        <details>
+          <summary data-en="Which desktop version was tested?">验证过哪个 DSH 版本？</summary>
+          <p data-en="Tested with the sidebar components in DeepSeek Harness Desktop 0.4.0-rc.1. The plugin uses internal sidebar interfaces that may change in future releases.">已使用 DeepSeek Harness 桌面版 0.4.0-rc.1 的侧栏组件验证。插件依赖 DSH 的内部侧栏接口，后续版本如果调整接口，插件可能需要适配。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span data-en="An independent plugin by Scienmicroit">由 Scienmicroit 独立开发的第三方插件</span>
+    <a href="https://github.com/Scienmicroit/dsh-remember-sidebar-pins/issues"><span data-en="Report an issue">反馈问题</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>
