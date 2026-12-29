@@ -82,14 +82,23 @@ button.row:hover, #overflow[aria-expanded="true"] { background: #dfe8fc; color: 
 .art { width: min(76%, 230px); position: relative; display: grid; place-items: center; aspect-ratio: 1 }
 .art::before, .art::after { position: absolute; content: ""; border-radius: 50%; inset: 0; border: 1px solid #326af628 }
 .art::after { inset: 10%; background: #5e8eff0a }
-.art img { width: 100%; height: auto; z-index: 1; filter: drop-shadow(8px 11px 10px #234ace26) }
+.art img { width: 100%; height: auto; z-index: 1 }
+.pin-shadow {
+  position: absolute; left: 8%; top: 81%; width: 72%; height: 10%;
+  /* The needle touches the ground at 26% across and 86% down the artwork. */
+  transform-origin: 25% 50%;
+  background: radial-gradient(ellipse 24% 35% at 25% 50%, #243e8640, transparent),
+              radial-gradient(ellipse closest-side, #214bbd24, transparent);
+}
 #status { margin: 14px 0; font-size: 14px; font-weight: 500; color: #314775; text-align: center }
 #reboot { padding: 9px 18px; border-radius: 11px; background: #fff; box-shadow: 0 3px 9px #1738830d; color: #244fc9; border: 1px solid #c5d5ff; font-size: 14px; font-weight: 600; gap: 7px }
 #reboot:hover { border-color: var(--blue); box-shadow: 0 3px 9px #2454df24 }
 .restarting .sidebar { opacity: .25 }
 .restarting .art img { animation: lift .72s ease-in-out }
+.restarting .pin-shadow { animation: soften .72s ease-in-out }
 .restarting #reboot svg { animation: spin .72s }
 @keyframes lift { 50% { transform: translate(8%,-14%) rotate(8deg) } }
+@keyframes soften { 50% { transform: translateX(5%) scale(1.12,1.7); opacity: .28 } }
 @keyframes spin { to { transform: rotate(360deg) } }
 .hint { border-top: 1px solid var(--line); min-height: 46px; padding: 9px 16px; gap: 8px }
 .info { display: grid; grid-template-columns: 34% 1fr; padding: 67px 0; border-top: 1px solid var(--line) }

@@ -7,7 +7,7 @@
   <title>DSH 保存左侧栏固定项 · DSH Remember Sidebar Pins</title>
   <meta name="description" content="让 DeepSeek Harness 记住哪些功能留在左侧栏，哪些收进「更多」。亲手试试取消固定、模拟重启，再安装 DSH Remember Sidebar Pins。">
   <link rel="icon" href="icon.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="demo.js?v=2" defer></script>
 </head>
 <body id="top">
@@ -58,7 +58,10 @@
             <div id="menu" hidden></div>
           </div>
           <div class="stage">
-            <div class="art"><img src="pin.svg" alt="" width="234" height="234"></div>
+            <div class="art" aria-hidden="true">
+              <span class="pin-shadow"></span>
+              <img src="pin.svg?v=2" alt="" width="234" height="234">
+            </div>
             <p role="status" id="status"></p>
             <button id="reboot"><svg aria-hidden="true"><use href="#restart"/></svg><span data-en="Simulate restart">模拟重启</span></button>
           </div>

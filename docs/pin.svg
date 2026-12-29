@@ -1,38 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
-  <defs>
-    <linearGradient id="steel">
-      <stop stop-color="#53669b"/><stop offset=".24" stop-color="#e5f2ff"/><stop offset=".45" stop-color="#aebfe3"/><stop offset=".61" stop-color="#5d6a95"/><stop offset="1" stop-color="#172755"/>
-    </linearGradient>
-    <linearGradient id="blue">
-      <stop stop-color="#2c54f5"/><stop offset=".08" stop-color="#618dff"/><stop offset=".17" stop-color="#91baff"/>
-      <stop offset=".27" stop-color="#527dff"/><stop offset=".52" stop-color="#295bff"/><stop offset=".8" stop-color="#163bd7"/>
-      <stop offset=".94" stop-color="#122ba9"/><stop offset="1" stop-color="#477aff"/>
-    </linearGradient>
-    <linearGradient id="shade" x2="0" y2="1">
-      <stop stop-color="#081979"/><stop offset=".38" stop-color="#082ac5" stop-opacity=".45"/>
-      <stop offset=".81" stop-color="#d9eeff" stop-opacity=".26"/><stop offset="1" stop-color="#0014a4" stop-opacity=".36"/>
-    </linearGradient>
-    <linearGradient id="cap" x1=".12" y1=".13" x2=".8" y2=".95">
-      <stop stop-color="#abccff"/><stop offset=".19" stop-color="#6fa7ff"/><stop offset=".65" stop-color="#426fff"/><stop offset="1" stop-color="#2856f3"/>
-    </linearGradient>
-    <linearGradient id="rim" x1=".2" x2=".8" y2="1">
-      <stop stop-color="#efffff"/><stop offset=".4" stop-color="#94ccff"/><stop offset=".73" stop-color="#326fff"/><stop offset="1" stop-color="#0d1aaa"/>
-    </linearGradient>
-    <path id="body" d="M90 62h60l3 36c2 12 23 17 26 31v7c0 31-118 31-118 0v-7c3-14 24-19 26-31z"/>
-    <radialGradient id="shadow"><stop stop-color="#2048ce" stop-opacity=".45"/><stop offset="1" stop-color="#3566f0" stop-opacity="0"/></radialGradient>
-  </defs>
-  <ellipse cx="108" cy="207" rx="95" ry="14" fill="url(#shadow)" opacity=".4"/>
-  <ellipse cx="63" cy="206" rx="28" ry="5" fill="url(#shadow)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
   <g transform="rotate(34 120 120)">
-    <path d="M113 143h14l-2 45-5 36-5-36z" fill="url(#steel)"/>
-    <path d="M61 130c0 35 118 35 118 0v9c-2 34-116 34-118 0z" fill="url(#blue)" stroke="#1935c2"/>
-    <use href="#body" fill="url(#blue)" stroke="url(#rim)" stroke-width="1.5"/>
-    <use href="#body" fill="url(#shade)"/>
-    <path d="M62 130c-1 31 114 33 116 0" stroke="url(#rim)" stroke-width="2"/>
-    <path d="M72 135c0-11 19-17 22-31l3-17" stroke="#fff" opacity=".38" stroke-width="3" stroke-linecap="round"/>
-    <path d="M70 45v18c2 29 98 29 100 0V45z" fill="url(#blue)" stroke="url(#rim)" stroke-width="1.5"/>
-    <ellipse cx="120" cy="45" rx="50" ry="20" fill="url(#cap)" stroke="url(#rim)" stroke-width="2"/>
-    <path d="M75 44c4-12 35-17 52-15" stroke="#f6ffff" stroke-width="2.5" opacity=".62" stroke-linecap="round"/>
-    <path d="M76 57c13 10 60 14 79 2" stroke="#a0caff" opacity=".65" stroke-width="1.5" stroke-linecap="round"/>
+    <path fill="#53688c" d="M112 136h16v51l-8 37-8-37z"/>
+    <path fill="#345ff3" d="M90 53h60l4 46a12 12 0 0 0 5 8l14 10a20 20 0 0 1 8 16v4a7 7 0 0 1-7 7H66a7 7 0 0 1-7-7v-4a20 20 0 0 1 8-16l14-10a12 12 0 0 0 5-8z"/>
+    <rect x="68" y="29" width="104" height="34" rx="11" fill="#5682ff"/>
   </g>
 </svg>
