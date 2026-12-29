@@ -1,0 +1,56 @@
+{
+  "name": "dsh-remember-sidebar-pins",
+  "version": "0.1.0",
+  "description": "DSH Remember Sidebar Pins · DSH 保存左侧栏固定项。重启 DeepSeek Harness 后自动恢复左侧栏与「更多」之间的分组。",
+  "type": "module",
+  "author": "Scienmicroit",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Scienmicroit/dsh-remember-sidebar-pins.git"
+  },
+  "homepage": "https://scienmicroit.github.io/dsh-remember-sidebar-pins/",
+  "bugs": {
+    "url": "https://github.com/Scienmicroit/dsh-remember-sidebar-pins/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "sidebar",
+    "pins"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "client.js",
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.en.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ]
+    }
+  }
+}
