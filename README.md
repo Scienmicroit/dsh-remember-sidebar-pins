@@ -6,7 +6,7 @@
 
 ## 安装
 
-从 `0.1.0` 升级时，原来的固定记录会自动沿用。如果安装过旧包 `dsh-sidebar-pins`，请先停用旧包，避免两个插件同时写入记录。
+从 `0.1.0` 或 `0.2.0` 升级时，原来的固定记录会自动沿用。如果安装过旧包 `dsh-sidebar-pins`，请先停用旧包，避免两个插件同时写入记录。
 
 在 DeepSeek Harness 桌面版打开 **插件 → 添加插件**，粘贴下方包名，安装并启用 **DSH 保存左侧栏固定项**。
 
@@ -27,6 +27,8 @@ dsh-remember-sidebar-pins
 ### 在设置中管理固定项
 
 从 `0.2.0` 起，启用插件后可打开 **插件 → 我的 → DSH 保存左侧栏固定项 → 设置**。列表显示所有可固定的入口。顶部显示已固定的数量，底部显示勾选的数量。
+
+从 `0.2.1` 起，插件名称下方会用灰色小字显示完整包名，方便区分同名插件。如果 DSH 未提供包名，这里会显示标有「入口 ID」的标识符。
 
 - 点击右侧**开关**可单独更改一项。设置页和侧栏的图钉会同步更新。
 - **批量操作**时，勾选名称左侧的复选框，再点击「固定」或「取消固定」。未勾选项保持原样。
@@ -83,4 +85,4 @@ localStorage.removeItem('dsh-sidebar-pins.unpinned.v1')
 
 ## 兼容性
 
-独立开发的第三方插件。已用 DeepSeek Harness 桌面版 `0.4.0-rc.1` 的侧栏组件验证。插件使用内部接口 `hooks.entryPins` 和 `setPinned`，DSH 更新后可能需要适配。遇到问题时，请在 [Issues](https://github.com/Scienmicroit/dsh-remember-sidebar-pins/issues) 提供 DSH 版本和复现步骤。
+独立开发的第三方插件。已用 DeepSeek Harness 桌面版 `0.4.0-rc.1` 和 `0.4.0-rc.2` 的侧栏组件验证。插件使用内部接口 `hooks.entryPins` 和 `setPinned`，DSH 更新后可能需要适配。遇到问题时，请在 [Issues](https://github.com/Scienmicroit/dsh-remember-sidebar-pins/issues) 提供 DSH 版本和复现步骤。

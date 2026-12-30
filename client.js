@@ -5,10 +5,12 @@ window.__ModuleLoader__.load({
     const { Button, Checkbox, Switch, Modal } = require("@deepseek-ai/dsh-client-ui-primitives/client")
     const name = "dsh-remember-sidebar-pins"
     const key = "dsh-sidebar-pins.unpinned.v1"
+    const panelSlot = "sidebar.panellist"
     const messages = {
       zh: {
         title: "左侧栏固定项", count: "已固定 {n} / {total}", plugin: "插件名称", pinned: "固定到侧栏",
         on: "开启", off: "关闭", toggle: "将{label}固定到侧栏", empty: "暂无可固定的侧栏项",
+        entryId: "入口 ID · {id}",
         all: "全选", none: "全不选", selected: "已选 {n} 项", pin: "固定", unpin: "取消固定",
         defaults: "恢复默认设置", confirmTitle: "恢复默认设置？",
         confirmText: "将固定所有入口（包括未勾选项），并清空取消固定列表和已卸载插件的残留记录。",
@@ -18,6 +20,7 @@ window.__ModuleLoader__.load({
       en: {
         title: "Sidebar pins", count: "{n} / {total} pinned", plugin: "Plugin name", pinned: "Pin to sidebar",
         on: "On", off: "Off", toggle: "Pin {label} to sidebar", empty: "No pinnable sidebar items",
+        entryId: "Entry ID · {id}",
         all: "Select all", none: "Deselect all", selected: "{n} selected", pin: "Pin", unpin: "Unpin",
         defaults: "Restore defaults", confirmTitle: "Restore default sidebar pins?",
         confirmText: "This will pin every tool, including unselected ones, and clear the saved list of unpinned IDs, including those of uninstalled plugins.",
@@ -26,9 +29,11 @@ window.__ModuleLoader__.load({
       }
     }
 
-    function Settings({ t, usePanels, useEntryPins, update, reset }) {
+    function Settings({ t, usePanels, useEntryPins, usePanelVersion, getPackages, update, reset }) {
       const panels = usePanels(value => value)
       const hidden = useEntryPins(value => value)
+      // A new owner can take over the same panel ID without changing its label.
+      const packages = usePanelVersion(getPackages)
       const [selection, select] = useState([])
       const [confirming, confirm] = useState(false)
       const [failed, setFailed] = useState(false)
@@ -54,14 +59,16 @@ window.__ModuleLoader__.load({
       function row({ id, label }) {
         const checked = selection.includes(id)
         const active = !hidden.includes(id)
+        const detail = packages.get(id) || t("entryId", { id })
         return h("tr", { key: id, "data-selected": checked || undefined },
           h("td", null, h(Checkbox, {
-            label, checked,
+            label: h(Fragment, null, label, h("small", { className: "pin-package", dir: "ltr" }, detail)),
+            checked,
             onChange: next => select(ids => next ? [...ids, id] : ids.filter(item => item !== id))
           })),
           h("td", null, h("div", { className: "pin-state" },
             h(Switch, {
-              label: t("toggle", { label }), checked: active,
+              label: t("toggle", { label }) + " · " + detail, checked: active,
               onChange: next => setFailed(!update([id], next))
             }),
             h("span", { "aria-hidden": true }, t(active ? "on" : "off"))
@@ -154,7 +161,15 @@ window.__ModuleLoader__.load({
           const unmount = slots.inject("plugins.bundle.config", () => slots.register({
             name: "plugins.bundle.config", key: name, locale: name,
             inject: () => ({
-              hooks: { panels, entryPins: pins }, update,
+              hooks: {
+                panels, entryPins: pins,
+                panelVersion: {
+                  subscribe: fn => slots.subscribe(panelSlot, fn),
+                  getSnapshot: () => slots.getVersion(panelSlot)
+                }
+              },
+              getPackages: () => new Map(slots.entriesOfSlot(panelSlot).map(entry => [entry.options.id, entry.module])),
+              update,
               // The snapshot also contains IDs of plugins no longer installed.
               reset: () => update(pins.getSnapshot(), true)
             })
@@ -189,6 +204,7 @@ window.__ModuleLoader__.load({
     .dsh-remember-pins th { font-size: 13px; font-weight: 500; border-color: var(--dsw-alias-border-l3) }
     .dsh-remember-pins th:last-child { width: max(104px, 26cqi) }
     .dsh-remember-pins label { max-width: 100%; vertical-align: middle }
+    .dsh-remember-pins .pin-package { display: block; margin-top: 1px; color: var(--dsw-alias-label-secondary); font-size: 12px; font-weight: 400; line-height: 16px; overflow-wrap: anywhere }
     .dsh-remember-pins tr[data-selected] { background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 6%, transparent) }
     .dsh-remember-pins .pin-state { --dsw-alias-brand-primary: var(--dsw-alias-state-business-primary); color: var(--dsw-alias-label-secondary); font-size: 13px }
     .dsh-remember-pins [role=switch][aria-checked=true] + span { color: var(--dsw-alias-state-business-primary) }

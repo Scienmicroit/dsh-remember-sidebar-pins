@@ -6,7 +6,7 @@ import { runInNewContext } from "node:vm"
 const source = readFileSync(new URL("../client.js", import.meta.url), "utf8")
 const key = "dsh-sidebar-pins.unpinned.v1"
 
-function load(data, module = "@deepseek-ai/dsh-client-ui-sidebar") {
+function load(data, module = "@deepseek-ai/dsh-client-ui-sidebar", entries = []) {
   let plugin, onChange, dispose, config
   const ids = new Set()
   const panels = { getSnapshot: () => [{ id: "plugins" }, { id: "plugin1" }, { id: "plugin2" }] }
@@ -30,6 +30,7 @@ function load(data, module = "@deepseek-ai/dsh-client-ui-sidebar") {
   }
   plugin.factory(() => ({})).apply({ effect: fn => fn(), locale: { register() {} }, slots: {
     entriesOfSlot(name) {
+      if (name === "sidebar.panellist") return entries
       assert.equal(name, "sidebar")
       return [{ module, inject: () => sidebar }]
     },
@@ -69,6 +70,21 @@ test("restore pre-rename preferences without hiding Plugins or touching other ke
   assert.deepEqual([...load(data).ids], ["late"])
   assert.equal(data.get("unrelated"), "kept")
   assert.equal(data.size, 2)
+})
+
+test("resolve like-named tools by panel ID and keep scoped package names intact", () => {
+  const entries = [
+    { options: { id: "plugin2", label: "工具" }, module: "@demo/tool" },
+    { options: { id: "plugin1", label: "工具" }, module: "tool" }
+  ]
+  const app = load(new Map(), undefined, entries)
+  const packages = app.config.getPackages()
+  assert.equal(packages.get("plugin1"), "tool")
+  assert.equal(packages.get("plugin2"), "@demo/tool")
+  entries[0].module = "@other/tool"
+  entries.pop()
+  assert.deepEqual(Object.fromEntries(app.config.getPackages()), { plugin2: "@other/tool" })
+  assert.deepEqual(app.writes, [])
 })
 
 test("batch changes save once, share native state and preserve unselected and unavailable IDs", () => {

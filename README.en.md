@@ -6,7 +6,7 @@ Keep the same tools in the left sidebar of DeepSeek Harness across restarts. In 
 
 ## Install
 
-Upgrading from `0.1.0` preserves your preferences. If you installed the earlier `dsh-sidebar-pins` package, disable it first so only one plugin writes to the shared storage key.
+Upgrading from `0.1.0` or `0.2.0` preserves your preferences. If you installed the earlier `dsh-sidebar-pins` package, disable it first so only one plugin writes to the shared storage key.
 
 In DeepSeek Harness Desktop, open **Plugins → Add plugin**, paste the package name below, then install and enable **DSH Remember Sidebar Pins**.
 
@@ -26,7 +26,9 @@ The plugin leaves pinned chats, workspaces and the right sidebar alone.
 
 ### Manage pins in Settings
 
-In `0.2.0`, enable the plugin and open **Plugins → My plugins → DSH Remember Sidebar Pins → Settings**. The top count shows how many tools are pinned. The bottom count shows how many you selected.
+Enable the plugin (version `0.2.0` or later) and open **Plugins → My plugins → DSH Remember Sidebar Pins → Settings**. The top count shows how many tools are pinned. The bottom count shows how many you selected.
+
+Starting in `0.2.1`, the full package name appears in small gray text below each plugin name to help distinguish plugins with the same name. If DSH provides no package name, this line shows the **Entry ID** instead.
 
 - Use a tool’s **switch** to change just that tool. The sidebar and the settings page stay in sync.
 - Check the boxes next to the tools you want to change, then click **Pin** or **Unpin**. All other tools keep their current state.
@@ -83,4 +85,4 @@ Quit DSH completely and reopen it before enabling the plugin again. Both command
 
 ## Compatibility
 
-This independent plugin was tested with sidebar components from DeepSeek Harness Desktop `0.4.0-rc.1`. It uses the internal `hooks.entryPins` and `setPinned` interfaces, which may change in future DSH versions. Please include your DSH version and steps to reproduce when [reporting an issue](https://github.com/Scienmicroit/dsh-remember-sidebar-pins/issues).
+This independent plugin was tested with sidebar components from DeepSeek Harness Desktop `0.4.0-rc.1` and `0.4.0-rc.2`. It uses the internal `hooks.entryPins` and `setPinned` interfaces, which may change in future DSH versions. Please include your DSH version and steps to reproduce when [reporting an issue](https://github.com/Scienmicroit/dsh-remember-sidebar-pins/issues).

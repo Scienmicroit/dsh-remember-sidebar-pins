@@ -1,6 +1,6 @@
 {
   "name": "dsh-remember-sidebar-pins",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "DSH Remember Sidebar Pins · DSH 保存左侧栏固定项。单独或批量管理左侧栏入口，重启 DeepSeek Harness 后自动恢复。",
   "type": "module",
   "author": "Scienmicroit",
